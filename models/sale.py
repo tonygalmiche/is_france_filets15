@@ -1400,9 +1400,9 @@ class IsChantier(models.Model):
                 for l in line.equipe_ids:
                     if l.id not in equipe_ids:
                         equipe_ids.append(l.id)
-                    if l.chef_secteur_id.id not in chef_secteur_ids:
+                    if l.chef_secteur_id and l.chef_secteur_id.id not in chef_secteur_ids:
                         chef_secteur_ids.append(l.chef_secteur_id.id)
-                    if l.user_id.id not in user_ids:
+                    if l.user_id and l.user_id.id not in user_ids:
                         user_ids.append(l.user_id.id)
                 for equipier in line.equipier_ids:
                     if equipier.id not in equipier_ids:
